@@ -150,7 +150,7 @@ if [ -n "$instante_url" ]; then instante "$access" 'an aal1 token'; fi
 # since a new one can't reuse their name.
 call GET "$auth/user" "$key" "$access" ''
 [ "$status" = 200 ] || die "Supabase didn't return the user (HTTP $status): $(message)"
-factors=$(printf '%s' "$body" | js 'for (const f of parse(input)?.factors ?? []) if (f.factor_type === "totp") process.stdout.write(`${f.status} ${f.id}\n`);')
+factors=$(printf '%s' "$body" | js 'for (const f of parse(input)?.factors ?? []) if (f.factor_type === "totp") process.stdout.write(f.status + " " + f.id + "\n");')
 factor=''
 while read -r state id; do
   [ -n "$id" ] || continue
